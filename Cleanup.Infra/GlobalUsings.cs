@@ -1,0 +1,12 @@
+﻿global using Cleanup.Application.Interfaces;
+global using Cleanup.Domain.ValueObjects;
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.Logging;
+global using RabbitMQ.Client;
+global using RabbitMQ.Client.Events;
+global using System.Text.Json;
+global using Microsoft.Extensions.Options;
+global using Cleanup.Domain.Entities;
+global using RecordingGrpcService.Grpc.Protos;
+global using Cleanup.Infra.Mappers;
+global using Azure.Storage.Blobs;

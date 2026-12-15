@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Cleanup.Application/Cleanup.Application.csproj" />
+  <Project Path="Cleanup.Domain/Cleanup.Domain.csproj" />
+  <Project Path="Cleanup.Infra/Cleanup.Infra.csproj" />
+  <Project Path="Cleanup.ServiceDefaults/Cleanup.ServiceDefaults.csproj" />
+  <Project Path="Cleanup.Worker/Cleanup.Worker.csproj" />
+</Solution>
