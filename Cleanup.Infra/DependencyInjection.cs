@@ -48,6 +48,12 @@ public static class DependencyInjection
                 sp.GetRequiredService<ILogger<RabbitMqWavConversionCompletedConsumer>>()
             ).GetAwaiter().GetResult());
 
+        services.AddSingleton<IRawChunkConversionCompletedConsumer>(sp =>
+            RabbitMqRawChunkConversionCompletedConsumer.CreateAsync(
+                sp.GetRequiredService<IConfiguration>(),
+                sp.GetRequiredService<ILogger<RabbitMqRawChunkConversionCompletedConsumer>>()
+            ).GetAwaiter().GetResult());
+
         #endregion
 
         #region Blob
@@ -59,8 +65,11 @@ public static class DependencyInjection
             .Bind(configuration.GetSection(AzureBlobStorageOptions.SectionName))
             .Validate(o => !string.IsNullOrWhiteSpace(o.ChunkWavFolder),
                 "Azure:ChunkWavFolder is missing.")
+            .Validate(o => !string.IsNullOrWhiteSpace(o.RawChunkFolder),
+                "Azure:RawChunkFolder is missing.")
             .ValidateOnStart();
         services.AddSingleton<IChunkWavStorage, AzureChunkWavStorage>();
+        services.AddSingleton<IRawChunkStorage, AzureRawChunkStorage>();
 
         #endregion
 

@@ -26,6 +26,7 @@ builder.Services.AddOptions<ChunkWavCleanupWaitOptions>()
     .ValidateOnStart();
 
 builder.Services.AddHostedService<ChunkWavCleanupWorker>();
+builder.Services.AddHostedService<RawChunkCleanupWorker>();
 
 var host = builder.Build();
 host.Run();

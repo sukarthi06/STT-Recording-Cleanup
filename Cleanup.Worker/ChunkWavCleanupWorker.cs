@@ -1,9 +1,3 @@
-using Cleanup.Application.Interfaces;
-using Cleanup.Domain.Entities;
-using Cleanup.Domain.ValueObjects;
-using Cleanup.Worker.Common;
-using Microsoft.Extensions.Options;
-
 namespace Cleanup.Worker;
 
 public class ChunkWavCleanupWorker(

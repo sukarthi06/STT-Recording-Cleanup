@@ -15,7 +15,7 @@ public class RabbitMqWavConversionCompletedConsumer(
     private const string ExchangeName = "wavconversion.completed";
 
     // This service's own queue on that exchange.
-    private const string QueueName = "wavconversion.completed.cleanup-service";
+    private const string QueueName = "wavconversion.completed.wav-chunk-cleanup-service";
 
     private string? _consumerTag;
 
