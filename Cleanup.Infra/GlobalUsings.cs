@@ -10,3 +10,4 @@ global using Cleanup.Domain.Entities;
 global using RecordingGrpcService.Grpc.Protos;
 global using Cleanup.Infra.Mappers;
 global using Azure.Storage.Blobs;
+global using Riok.Mapperly.Abstractions;

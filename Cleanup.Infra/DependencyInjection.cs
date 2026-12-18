@@ -1,5 +1,4 @@
-﻿using Azure.Storage.Blobs;
-using Cleanup.Infra.Grpc;
+﻿using Cleanup.Infra.Grpc;
 using Cleanup.Infra.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -38,6 +37,13 @@ public static class DependencyInjection
         .AddInterceptor<GrpcSecretClientInterceptor>();
         services.AddScoped<IRecordingChunkGrpcClient, RecordingChunkGrpcClient>();
 
+        services.AddGrpcClient<RecordingService.RecordingServiceClient>(o =>
+        {
+            o.Address = new Uri(recordingServiceAddress);
+        })
+        .AddInterceptor<GrpcSecretClientInterceptor>();
+        services.AddScoped<IRecordingSessionGrpcClient, RecordingSessionGrpcClient>();
+
         #endregion
 
         #region RabbitMQ
@@ -54,6 +60,12 @@ public static class DependencyInjection
                 sp.GetRequiredService<ILogger<RabbitMqRawChunkConversionCompletedConsumer>>()
             ).GetAwaiter().GetResult());
 
+        services.AddSingleton<IRawAudioConversionCompletedConsumer>(sp =>
+            RabbitMqRawAudioConversionCompletedConsumer.CreateAsync(
+                sp.GetRequiredService<IConfiguration>(),
+                sp.GetRequiredService<ILogger<RabbitMqRawAudioConversionCompletedConsumer>>()
+            ).GetAwaiter().GetResult());
+
         #endregion
 
         #region Blob
@@ -67,13 +79,20 @@ public static class DependencyInjection
                 "Azure:ChunkWavFolder is missing.")
             .Validate(o => !string.IsNullOrWhiteSpace(o.RawChunkFolder),
                 "Azure:RawChunkFolder is missing.")
+            .Validate(o => !string.IsNullOrWhiteSpace(o.RawAudioFolder),
+                "Azure:RawAudioFolder is missing.")
+            .Validate(o => !string.IsNullOrWhiteSpace(o.WavContainer),
+                "Azure:WavContainer is missing.")
             .ValidateOnStart();
+
         services.AddSingleton<IChunkWavStorage, AzureChunkWavStorage>();
         services.AddSingleton<IRawChunkStorage, AzureRawChunkStorage>();
+        services.AddSingleton<IRawAudioStorage, AzureRawAudioStorage>();
 
         #endregion
 
         services.AddSingleton<RecordingChunkMapper>();
+        services.AddSingleton<RecordingSessionMapper>();
 
         return services;
     }

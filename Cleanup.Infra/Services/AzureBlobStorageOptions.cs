@@ -10,4 +10,10 @@ public sealed class AzureBlobStorageOptions
 
     /// <summary>Folder name of the raw chunks. Only chunk files in this folder may be deleted.</summary>
     public required string RawChunkFolder { get; init; }
+
+    /// <summary>Folder name of the full raw recordings. Only "{recordingId}.raw" files in it may be deleted.</summary>
+    public required string RawAudioFolder { get; init; }
+
+    /// <summary>Container of the full WAVs, checked before a raw recording is deleted.</summary>
+    public required string WavContainer { get; init; }
 }

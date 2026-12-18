@@ -1,7 +1,6 @@
 using Cleanup.Infra;
 using Cleanup.ServiceDefaults;
 using Cleanup.Worker;
-using Cleanup.Worker.Common;
 using Cleanup.Worker.Security;
 
 var builder = Host.CreateApplicationBuilder(args);
@@ -27,6 +26,7 @@ builder.Services.AddOptions<ChunkWavCleanupWaitOptions>()
 
 builder.Services.AddHostedService<ChunkWavCleanupWorker>();
 builder.Services.AddHostedService<RawChunkCleanupWorker>();
+builder.Services.AddHostedService<RawAudioCleanupWorker>();
 
 var host = builder.Build();
 host.Run();

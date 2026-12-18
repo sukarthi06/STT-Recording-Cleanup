@@ -1,6 +1,4 @@
-﻿using Riok.Mapperly.Abstractions;
-
-namespace Cleanup.Infra.Mappers;
+﻿namespace Cleanup.Infra.Mappers;
 
 [Mapper]
 public partial class RecordingChunkMapper : MapperBase
