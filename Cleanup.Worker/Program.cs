@@ -27,6 +27,7 @@ builder.Services.AddOptions<ChunkWavCleanupWaitOptions>()
 builder.Services.AddHostedService<ChunkWavCleanupWorker>();
 builder.Services.AddHostedService<RawChunkCleanupWorker>();
 builder.Services.AddHostedService<RawAudioCleanupWorker>();
+builder.Services.AddHostedService<ChunkTranscriptCleanupWorker>();
 
 var host = builder.Build();
 host.Run();

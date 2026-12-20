@@ -16,4 +16,10 @@ public sealed class AzureBlobStorageOptions
 
     /// <summary>Container of the full WAVs, checked before a raw recording is deleted.</summary>
     public required string WavContainer { get; init; }
+
+    /// <summary>Container of the transcript and diarization files.</summary>
+    public required string TranscriptContainer { get; init; }
+
+    /// <summary>Folder name of the chunk transcripts. Only "{chunkId}.json" files in it may be deleted.</summary>
+    public required string ChunkTranscriptFolder { get; init; }
 }

@@ -66,6 +66,12 @@ public static class DependencyInjection
                 sp.GetRequiredService<ILogger<RabbitMqRawAudioConversionCompletedConsumer>>()
             ).GetAwaiter().GetResult());
 
+        services.AddSingleton<IChunkTranscriptDiarizationReadyConsumer>(sp =>
+            RabbitMqChunkTranscriptDiarizationReadyConsumer.CreateAsync(
+                sp.GetRequiredService<IConfiguration>(),
+                sp.GetRequiredService<ILogger<RabbitMqChunkTranscriptDiarizationReadyConsumer>>()
+            ).GetAwaiter().GetResult());
+
         #endregion
 
         #region Blob
@@ -83,11 +89,16 @@ public static class DependencyInjection
                 "Azure:RawAudioFolder is missing.")
             .Validate(o => !string.IsNullOrWhiteSpace(o.WavContainer),
                 "Azure:WavContainer is missing.")
+            .Validate(o => !string.IsNullOrWhiteSpace(o.TranscriptContainer),
+                "Azure:TranscriptContainer is missing.")
+            .Validate(o => !string.IsNullOrWhiteSpace(o.ChunkTranscriptFolder),
+                "Azure:ChunkTranscriptFolder is missing.")
             .ValidateOnStart();
 
         services.AddSingleton<IChunkWavStorage, AzureChunkWavStorage>();
         services.AddSingleton<IRawChunkStorage, AzureRawChunkStorage>();
         services.AddSingleton<IRawAudioStorage, AzureRawAudioStorage>();
+        services.AddSingleton<IChunkTranscriptStorage, AzureChunkTranscriptStorage>();
 
         #endregion
 
