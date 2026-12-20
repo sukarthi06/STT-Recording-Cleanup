@@ -4,7 +4,7 @@
 /// Consumes diarization.ready messages for chunk transcript cleanup. The subscriber
 /// decides when to acknowledge or reject each one.
 /// </summary>
-public interface IChunkTranscriptDiarizationReadyConsumer
+public interface IChunkTranscriptCleanupConsumer
 {
     event Func<ChunkTranscriptCleanupConsumedMessage, Task>? MessageReceived;
 

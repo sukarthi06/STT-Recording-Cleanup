@@ -66,10 +66,16 @@ public static class DependencyInjection
                 sp.GetRequiredService<ILogger<RabbitMqRawAudioConversionCompletedConsumer>>()
             ).GetAwaiter().GetResult());
 
-        services.AddSingleton<IChunkTranscriptDiarizationReadyConsumer>(sp =>
-            RabbitMqChunkTranscriptDiarizationReadyConsumer.CreateAsync(
+        services.AddSingleton<IChunkTranscriptCleanupConsumer>(sp =>
+            RabbitMqChunkTranscriptCleanupConsumer.CreateAsync(
                 sp.GetRequiredService<IConfiguration>(),
-                sp.GetRequiredService<ILogger<RabbitMqChunkTranscriptDiarizationReadyConsumer>>()
+                sp.GetRequiredService<ILogger<RabbitMqChunkTranscriptCleanupConsumer>>()
+            ).GetAwaiter().GetResult());
+
+        services.AddSingleton<IChunkDiarizationCleanupConsumer>(sp =>
+            RabbitMqChunkDiarizationCleanupConsumer.CreateAsync(
+                sp.GetRequiredService<IConfiguration>(),
+                sp.GetRequiredService<ILogger<RabbitMqChunkDiarizationCleanupConsumer>>()
             ).GetAwaiter().GetResult());
 
         #endregion
@@ -93,12 +99,15 @@ public static class DependencyInjection
                 "Azure:TranscriptContainer is missing.")
             .Validate(o => !string.IsNullOrWhiteSpace(o.ChunkTranscriptFolder),
                 "Azure:ChunkTranscriptFolder is missing.")
+            .Validate(o => !string.IsNullOrWhiteSpace(o.ChunkDiarizationFolder),
+                "Azure:ChunkDiarizationFolder is missing.")
             .ValidateOnStart();
 
         services.AddSingleton<IChunkWavStorage, AzureChunkWavStorage>();
         services.AddSingleton<IRawChunkStorage, AzureRawChunkStorage>();
         services.AddSingleton<IRawAudioStorage, AzureRawAudioStorage>();
         services.AddSingleton<IChunkTranscriptStorage, AzureChunkTranscriptStorage>();
+        services.AddSingleton<IChunkDiarizationStorage, AzureChunkDiarizationStorage>();
 
         #endregion
 

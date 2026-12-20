@@ -6,10 +6,10 @@ namespace Cleanup.Infra.Services;
 /// Consumes "diarization.ready" (published by SpeakerService when the consolidated diarization is saved)
 /// for chunk transcript cleanup. Own connection + channel, so a long cleanup wait never blocks another queue.
 /// </summary>
-public class RabbitMqChunkTranscriptDiarizationReadyConsumer(
+public class RabbitMqChunkTranscriptCleanupConsumer(
         IConnection connection,
         IChannel channel,
-        ILogger<RabbitMqChunkTranscriptDiarizationReadyConsumer> logger) : IChunkTranscriptDiarizationReadyConsumer, IAsyncDisposable
+        ILogger<RabbitMqChunkTranscriptCleanupConsumer> logger) : IChunkTranscriptCleanupConsumer, IAsyncDisposable
 {
     // Shared fanout exchange owned by SpeakerService - must match its declaration exactly.
     private const string ExchangeName = "diarization.ready";
@@ -21,9 +21,9 @@ public class RabbitMqChunkTranscriptDiarizationReadyConsumer(
 
     public event Func<ChunkTranscriptCleanupConsumedMessage, Task>? MessageReceived;
 
-    public static async Task<RabbitMqChunkTranscriptDiarizationReadyConsumer> CreateAsync(
+    public static async Task<RabbitMqChunkTranscriptCleanupConsumer> CreateAsync(
         IConfiguration config,
-        ILogger<RabbitMqChunkTranscriptDiarizationReadyConsumer> logger)
+        ILogger<RabbitMqChunkTranscriptCleanupConsumer> logger)
     {
         var host = config["RabbitMQ:Host"] ?? throw new InvalidOperationException("Configuration value 'RabbitMQ:Host' is missing.");
         var port = int.Parse(config["RabbitMQ:Port"] ?? "5672");
@@ -77,7 +77,7 @@ public class RabbitMqChunkTranscriptDiarizationReadyConsumer(
                 "Connected to RabbitMQ at {Host}:{Port}, bound queue '{Queue}' to exchange '{Exchange}' (prefetch/concurrency: {Prefetch})",
                 host, port, QueueName, ExchangeName, prefetchCount);
 
-            return new RabbitMqChunkTranscriptDiarizationReadyConsumer(connection, channel, logger);
+            return new RabbitMqChunkTranscriptCleanupConsumer(connection, channel, logger);
         }
         catch (Exception ex)
         {

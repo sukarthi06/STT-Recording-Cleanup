@@ -28,6 +28,7 @@ builder.Services.AddHostedService<ChunkWavCleanupWorker>();
 builder.Services.AddHostedService<RawChunkCleanupWorker>();
 builder.Services.AddHostedService<RawAudioCleanupWorker>();
 builder.Services.AddHostedService<ChunkTranscriptCleanupWorker>();
+builder.Services.AddHostedService<ChunkDiarizationCleanupWorker>();
 
 var host = builder.Build();
 host.Run();

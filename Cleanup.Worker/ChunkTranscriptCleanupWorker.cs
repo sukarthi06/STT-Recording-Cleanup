@@ -1,7 +1,7 @@
 ﻿namespace Cleanup.Worker;
 
 public class ChunkTranscriptCleanupWorker(
-    IChunkTranscriptDiarizationReadyConsumer messageConsumer,
+    IChunkTranscriptCleanupConsumer messageConsumer,
     IServiceScopeFactory scopeFactory,
     ILogger<ChunkTranscriptCleanupWorker> logger) : BackgroundService
 {

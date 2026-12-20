@@ -22,4 +22,7 @@ public sealed class AzureBlobStorageOptions
 
     /// <summary>Folder name of the chunk transcripts. Only "{chunkId}.json" files in it may be deleted.</summary>
     public required string ChunkTranscriptFolder { get; init; }
+
+    /// <summary>Folder name of the chunk diarizations. Only "{chunkId}.json" files in it may be deleted.</summary>
+    public required string ChunkDiarizationFolder { get; init; }
 }
