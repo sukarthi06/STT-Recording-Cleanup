@@ -1,0 +1,80 @@
+name: CD Function
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: recording-cleanup-function-dev-deploy
+  cancel-in-progress: false
+
+env:
+  APP_NAME: stt-cleanup-function-dev
+
+jobs:
+  deploy:
+    name: Deploy to Recording Cleanup Function
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      # Zipped here so the hidden .azurefunctions folder is included.
+      - name: Publish and package
+        run: |
+          dotnet publish Cleanup.Function/Cleanup.Function.csproj -c Release -o publish
+          cd publish
+          zip -r ../function.zip .
+
+      - name: Azure login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      # The schedule is in UTC: 2:00 AM UTC is 9:00 PM EST.
+      # Secrets are Key Vault references, so no secret value is stored here.
+      - name: Set app settings
+        run: |
+          az functionapp config appsettings set \
+            --name $APP_NAME \
+            --resource-group ${{ vars.RG_NAME }} \
+            --output none \
+            --settings \
+              "DOTNET_ENVIRONMENT=UAT" \
+              "CleanupSchedule=0 0 2 * * *" \
+              "Azure__StorageConnectionString=@Microsoft.KeyVault(SecretUri=https://kv-stt-dev.vault.azure.net/secrets/storage-connection-string)" \
+              "Otlp__Headers=@Microsoft.KeyVault(SecretUri=https://kv-stt-dev.vault.azure.net/secrets/otlp-headers)"
+
+      - name: Deploy to Function App
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ env.APP_NAME }}
+          package: function.zip
+
+      - name: Verify the function is registered
+        run: |
+          for attempt in {1..12}; do
+            functions="$(az functionapp function list --name $APP_NAME --resource-group ${{ vars.RG_NAME }} --query "[].name" --output tsv)"
+            if [[ "$functions" == *OldFileCleanupFunction* ]]; then
+              echo "::notice title=Deployment verified::OldFileCleanupFunction is registered."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "OldFileCleanupFunction was not found after deployment."
+          exit 1

@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "Cleanup.Function": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker",
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}",
+      "containerRunArguments": "--init",
+      "httpPort": 34615,
+      "useSSL": false
+    }
+  }
+}

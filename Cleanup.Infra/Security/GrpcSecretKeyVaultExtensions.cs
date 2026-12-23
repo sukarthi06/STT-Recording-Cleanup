@@ -1,7 +1,8 @@
 ﻿using Azure.Identity;
 using Azure.Security.KeyVault.Secrets;
+using Microsoft.Extensions.Hosting;
 
-namespace Cleanup.Worker.Security;
+namespace Cleanup.Infra.Security;
 
 public static class GrpcSecretKeyVaultExtensions
 {
