@@ -27,4 +27,16 @@ public sealed class RecordingChunkGrpcClient(
 
         return mapper.ToDomainList(response.RecordingChunks);
     }
+
+    public async Task<RecordingChunk?> GetRecordingChunkAsync(ChunkId chunkId, CancellationToken ct)
+    {
+        var response = await grpcClient.GetRecordingChunkAsync(
+            new GetRecordingChunkRequest { ChunkId = chunkId.ToString() },
+            deadline: DateTime.UtcNow.Add(CallTimeout),
+            cancellationToken: ct);
+
+        return response.RecordingChunk is null
+            ? null
+            : mapper.ToDomain(response.RecordingChunk);
+    }
 }

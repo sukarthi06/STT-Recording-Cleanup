@@ -1,7 +1,7 @@
 using Cleanup.Infra;
+using Cleanup.Infra.Security;
 using Cleanup.ServiceDefaults;
 using Cleanup.Worker;
-using Cleanup.Worker.Security;
 
 var builder = Host.CreateApplicationBuilder(args);
 

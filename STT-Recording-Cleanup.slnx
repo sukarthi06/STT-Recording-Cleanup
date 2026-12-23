@@ -1,6 +1,10 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="global.json" />
+  </Folder>
   <Project Path="Cleanup.Application/Cleanup.Application.csproj" />
   <Project Path="Cleanup.Domain/Cleanup.Domain.csproj" />
+  <Project Path="Cleanup.Function/Cleanup.Function.csproj" Id="d79b4cd4-5263-421c-b908-1e7e1f7ac179" />
   <Project Path="Cleanup.Infra/Cleanup.Infra.csproj" />
   <Project Path="Cleanup.ServiceDefaults/Cleanup.ServiceDefaults.csproj" />
   <Project Path="Cleanup.Worker/Cleanup.Worker.csproj" />

@@ -10,4 +10,7 @@ public interface IRecordingChunkGrpcClient
 
     /// <summary>Returns every chunk of a recording.</summary>
     Task<IReadOnlyList<RecordingChunk>> GetRecordingChunksAsync(RecordingId recordingId, CancellationToken ct);
+
+    /// <summary>Returns the chunk, or null when the Recording service has no such chunk.</summary>
+    Task<RecordingChunk?> GetRecordingChunkAsync(ChunkId chunkId, CancellationToken ct);
 }

@@ -114,6 +114,10 @@ public static class DependencyInjection
         services.AddSingleton<RecordingChunkMapper>();
         services.AddSingleton<RecordingSessionMapper>();
 
+        services.AddSingleton<IOldFileFinder, AzureOldFileFinder>();
+        services.AddSingleton<IOldFileDeleter, AzureOldFileDeleter>();
+        services.AddScoped<IOldFileChecker, OldFileChecker>();
+
         return services;
     }
 
